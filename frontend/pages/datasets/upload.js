@@ -57,8 +57,7 @@ export default function DatasetUploadPage() {
                 <input
                   id="file"
                   type="file"
-                  name="file"
-                  ref={register({
+                  {...register('file', {
                     required: 'File is required',
                   })}
                   className="sr-only"

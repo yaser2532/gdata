@@ -1,5 +1,6 @@
-import { User } from '../types/auth';
-import { USER_ROLES } from '../constants/roles';
+import { User } from '../../shared/types/auth';
+import { USER_ROLES } from '../../shared/constants/roles';
+export type { User };
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1';
 
@@ -70,9 +71,9 @@ class AuthService {
       const response = await fetch(`${API_BASE_URL}/auth/token`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
+          'Content-Type': 'application/json',
         },
-        body: new URLSearchParams({
+        body: JSON.stringify({
           email: credentials.email,
           password: credentials.password,
         }),

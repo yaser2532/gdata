@@ -141,15 +141,12 @@ export default function RegisterPage() {
                 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm
                 ring-1 border-inside border-gray-300 placeholder:text-gray-400
                 focus:ring-2 focus:ring-inside focus:ring-indigo-600 sm:text-sm sm:leading-6
-                ${errors.password ? 'border-red-300 focus:ring-red-500
-setTabs
-Deriv
-
-
-
-<tool_call>
-<function=Write>
-<parameter=content>
+                ${errors.password ? 'border-red-300 focus:ring-red-500' : ''}
+              `}
+            />
+            {errors.password && (
+              <p className="mt-1 text-sm text-red-600">{errors.password.message}</p>
+            )}
           </div>
 
           <div className="flex">

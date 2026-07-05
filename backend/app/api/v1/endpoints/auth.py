@@ -7,9 +7,13 @@ from app.auth import (
     create_refresh_token,
     get_current_active_user,
     get_current_active_admin,
-    ACCESS_TOKEN_EXPIRE_MINUTES
+    get_password_hash,
+    ACCESS_TOKEN_EXPIRE_MINUTES,
+    SECRET_KEY,
+    ALGORITHM
 )
 from app.db import get_db
+from jose import jwt, JWTError
 from app.models.user import User, Role
 from pydantic import BaseModel, EmailStr
 from typing import List

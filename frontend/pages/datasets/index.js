@@ -122,7 +122,7 @@ export default function DatasetsPage() {
               <p className="text-gray-500">
                 You haven't uploaded any datasets yet. <Link href="/datasets/upload" className="text-indigo-600 hover:underline">Upload your first dataset</Link>.
               </p>
-            </div
+            </div>
           ) : (
             <div className="space-y-4">
               {datasets.map((dataset) => (
