@@ -9,11 +9,18 @@ export default function LoginPage() {
   const { register, handleSubmit, watch, formState: { errors } } = useForm();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [aiApiUrl, setAiApiUrl] = useState('');
 
   const onSubmit = async (data) => {
     setLoading(true);
     setError(null);
     try {
+      if (aiApiUrl.trim()) {
+        localStorage.setItem('attf_ai_api_url', aiApiUrl.trim());
+      } else {
+        localStorage.removeItem('attf_ai_api_url');
+      }
+
       await authService.login({
         email: data.email,
         password: data.password
@@ -105,6 +112,23 @@ export default function LoginPage() {
             {errors.password && (
               <p className="mt-1 text-sm text-red-600">{errors.password.message}</p>
             )}
+          </div>
+
+          <div className="rounded-md border border-gray-200 bg-gray-50 p-3">
+            <label htmlFor="aiApiUrl" className="block text-sm font-medium text-gray-700">
+              Optional AI API URL
+            </label>
+            <input
+              id="aiApiUrl"
+              type="url"
+              value={aiApiUrl}
+              onChange={(e) => setAiApiUrl(e.target.value)}
+              placeholder="https://your-ai-endpoint.example"
+              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+            />
+            <p className="mt-1 text-xs text-gray-500">
+              Leave empty to use the built-in local assistant.
+            </p>
           </div>
 
           <div className="flex items-center justify-between">

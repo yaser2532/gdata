@@ -17,7 +17,7 @@ class UserResponse(BaseModel):
     is_verified: bool
 
     class Config:
-        from_attributes = True
+        orm_mode = True
 
 @router.get("/", response_model=List[UserResponse])
 async def read_users(

@@ -1,6 +1,7 @@
-from pydantic import BaseSettings
+from pydantic import BaseModel
 
-class Settings(BaseSettings):
+
+class Settings(BaseModel):
     # API Settings
     API_V1_STR: str = "/api/v1"
     PROJECT_NAME: str = "Adaptive Tit-for-Tat Data Cleaning"
@@ -23,5 +24,6 @@ class Settings(BaseSettings):
 
     class Config:
         case_sensitive = True
+
 
 settings = Settings()

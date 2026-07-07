@@ -86,3 +86,20 @@ def test_invalid_login(client):
     )
     assert response.status_code == 401
     assert "Incorrect email or password" in response.json()["detail"]
+
+
+def test_local_ai_assistant_fallback(client):
+    response = client.post(
+        "/api/v1/ai/assistant",
+        json={
+            "prompt": "Clean this dataset",
+            "context": {
+                "rows": 3,
+                "columns": ["name", "age", "city"],
+            },
+        },
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert "suggestion" in data
+    assert data["mode"] in {"local", "remote"}
